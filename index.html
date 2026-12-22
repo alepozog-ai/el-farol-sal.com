@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Farol de Sal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* portada ilustrada a todo lo ancho, platos en tarjetas, pedido y reserva */
+:root{--mar:#0f5c66;--hondo:#08343c;--arena:#f7f1e3;--coral:#d9533b;--sol:#f2b84b;--tinta:#14262a;--gris:#53676b;--blanco:#fff}
+body{margin:0;background:var(--arena);color:var(--tinta);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.8rem,9vw,6rem)}h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:24px}h3{font-size:1.35rem}
+header{background:var(--hondo);color:var(--arena);text-align:center}
+header .w{padding-block:36px 24px}
+header p{font-size:1.15rem;margin:12px 0 24px}
+.escena{display:block;width:100%;height:auto}
+.btn{display:inline-block;background:var(--coral);color:#fff;border:0;border-radius:99px;padding:12px 24px;font:700 1rem 'DM Sans',sans-serif;text-decoration:none;cursor:pointer}
+.btn.dos{background:var(--sol);color:var(--hondo)}
+.acc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+section{padding-block:60px}
+.rej{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+article{background:var(--blanco);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+article svg{width:100%;height:auto;display:block}
+article div{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+article p{margin:0;color:var(--gris);flex:1}
+article footer{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+form{display:grid;gap:12px;align-content:start}
+label{display:grid;gap:4px}
+input,select{font:inherit;padding:10px;border:1px solid #b8c6c4;border-radius:8px;background:#fff;color:var(--tinta);width:100%;box-sizing:border-box}
+.msg{background:#d9ecd9;color:#17361c;padding:12px;border-radius:8px;margin:0}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px;border-bottom:1px solid #cfd8d3}
+li button{width:32px;height:32px;border-radius:50%;border:1px solid var(--mar);background:#fff;color:var(--mar);cursor:pointer}
+#reserva{background:var(--mar);color:var(--arena)}
+.fin{padding-block:30px;text-align:center;color:var(--gris);font-size:.9rem}
+.barra{position:sticky;bottom:0;background:var(--blanco);padding:10px 16px;box-shadow:0 -2px 10px #0002}
+@media(max-width:860px){.rej{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.rej,.par{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="w">
+  <h1>El Farol de Sal</h1>
+  <p>Marisquería y arroces junto al puerto.</p>
+  <div class="acc"><a class="btn" href="#reserva">Reservar mesa</a><a class="btn dos" href="#carta">Pedir a domicilio</a></div>
+ </div>
+ <svg class="escena" viewBox="0 0 1200 360" role="img" aria-label="Ilustración de un faro y un barco al atardecer">
+  <rect width="1200" height="360" fill="#f08a5d"/><circle cx="760" cy="215" r="90" fill="#f2b84b"/>
+  <path d="M0 230h1200v130H0z" fill="#0f5c66"/>
+  <path d="M0 275q75-25 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v85H0z" fill="#127480"/>
+  <path d="M150 290l40-40h90l40 40z" fill="#08343c"/>
+  <path d="M215 250l20-190 50 0 20 190z" fill="#f7f1e3"/><path d="M227 140h66l4 40h-74zM233 90h54l3 26h-60z" fill="#d9533b"/>
+  <rect x="233" y="34" width="54" height="28" fill="#f2b84b"/><path d="M225 36l35-30 35 30z" fill="#08343c"/>
+  <path d="M900 272h190l-35 38H930z" fill="#f7f1e3"/><path d="M990 265V130l80 120zM980 265V165l-60 90z" fill="#fff"/>
+  <path d="M0 325q100-30 200 0t200 0 200 0 200 0 200 0 200 0v35H0z" fill="#f7f1e3"/>
+ </svg>
+</header>
+
+<main>
+<section id="carta"><div class="w"><h2>Del mar a la mesa</h2><div class="rej" id="rej"></div></div></section>
+<section id="pedido"><div class="w par">
+ <div><h2>Tu pedido</h2><ul id="lista"></ul><p id="total" aria-live="polite"></p><p>Envío 3 €. Pedido mínimo 20 €.</p></div>
+ <form id="fp">
+  <label>Nombre<input id="pn" required></label>
+  <label>Teléfono<input id="pt" type="tel" required></label>
+  <label>Dirección<input id="pd" required></label>
+  <button class="btn">Enviar pedido</button>
+  <p class="msg" id="mp" role="status" hidden></p>
+ </form>
+</div></section>
+<section id="reserva"><div class="w par">
+ <div><h2>Reserva tu mesa</h2><p>Paseo del Puerto de Ejemplo, 7.<br>De miércoles a domingo, de 13:00 a 16:30 y de 20:00 a 23:30.</p></div>
+ <form id="fr">
+  <label>Nombre<input id="rn" required></label>
+  <label>Fecha<input id="rf" type="date" required></label>
+  <label>Hora<select id="rh"><option>13:30</option><option>14:30</option><option>20:30</option><option>21:30</option></select></label>
+  <label>Personas<select id="rp"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+  <button class="btn dos">Confirmar reserva</button>
+  <p class="msg" id="mr" role="status" hidden></p>
+ </form>
+</div></section>
+</main>
+<div class="fin">El Farol de Sal es un restaurante ficticio. Página de muestra.</div>
+<div class="barra acc"><a class="btn" href="#reserva">Reservar</a><a class="btn dos" id="ir" href="#carta">Pedir a domicilio</a></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const plato=c=>`<circle cx="160" cy="100" r="82" fill="#fff"/><circle cx="160" cy="100" r="66" fill="${c}"/>`;
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i,i*360/n)).join('');
+const gamba=a=>`<g transform="rotate(${a} 160 100)"><path d="M142 58q28-20 44 6-18-6-34 8z" fill="#e8684a" stroke="#b83f2a" stroke-width="3"/></g>`;
+const arte={
+arroz:['#0f5c66',plato('#f2b84b')+rep(5,(i,a)=>gamba(a))+rep(9,(i,a)=>`<circle cx="160" cy="68" r="5" fill="#5f7f52" transform="rotate(${a+20} 160 100)"/>`)],
+pulpo:['#f08a5d',plato('#c8862f')+rep(7,(i,a)=>`<g transform="rotate(${a} 160 100)"><circle cx="160" cy="62" r="17" fill="#8d3b5c"/><circle cx="160" cy="62" r="9" fill="#f3d9d3"/></g>`)],
+ostras:['#08343c',plato('#cfe3e4')+rep(6,(i,a)=>`<g transform="rotate(${a} 160 100)"><ellipse cx="160" cy="62" rx="17" ry="23" fill="#7d8c8e"/><ellipse cx="160" cy="64" rx="11" ry="16" fill="#f3ead9"/></g>`)+'<circle cx="160" cy="100" r="17" fill="#f6d743"/>'],
+lubina:['#127480',plato('#e8ece0')+'<path d="M100 100q50-50 105 0-55 50-105 0zM200 100l30-28v56z" fill="#9aacb3"/><circle cx="125" cy="93" r="5" fill="#14262a"/><circle cx="160" cy="145" r="15" fill="#f6d743"/><circle cx="188" cy="55" r="13" fill="#5f7f52"/>'],
+gambas:['#f2b84b',plato('#08343c')+rep(8,(i,a)=>gamba(a))+'<circle cx="160" cy="100" r="18" fill="#d9533b"/>'],
+tarta:['#d9533b',plato('#f7f1e3')+'<path d="M105 120l100-55v55z" fill="#f2b84b"/><path d="M105 120h100v28H105z" fill="#c8862f"/><circle cx="194" cy="55" r="11" fill="#8d3b5c"/>']};
+const carta=[['arroz','Arroz marinero','Con gamba roja, para una persona.',21],['pulpo','Pulpo a la brasa','Patata y pimentón.',19],['ostras','Ostras','Media docena con limón.',18],['lubina','Lubina al horno','Con verduras y limón.',24],['gambas','Gambas al ajillo','Con guindilla y pan.',14],['tarta','Tarta de limón','Merengue tostado.',7]];
+$('rej').innerHTML=carta.map(([k,n,d,p])=>`<article><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="${arte[k][0]}"/>${arte[k][1]}</svg><div><h3>${n}</h3><p>${d}</p><footer><span>${p} €</span><button type="button" class="btn" data-k="${k}" data-d="1">Añadir</button></footer></div></article>`).join('');
+const q={};
+const sub=()=>carta.reduce((t,[k,,,p])=>t+(q[k]||0)*p,0);
+function pinta(){
+ const it=carta.filter(([k])=>q[k]);
+ $('lista').innerHTML=it.length?it.map(([k,n,,p])=>`<li><span>${q[k]} × ${n}</span><span>${q[k]*p} € <button type="button" data-k="${k}" data-d="-1" aria-label="Quitar ${n}">−</button></span></li>`).join(''):'<li>Todavía no has añadido platos.</li>';
+ $('total').textContent=it.length?`Total con envío: ${sub()+3} €`:'';
+ $('ir').textContent=it.length?`Ver pedido · ${sub()+3} €`:'Pedir a domicilio';
+ $('ir').href=it.length?'#pedido':'#carta';
+ $('mp').hidden=true;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;q[k]=Math.max(0,(q[k]||0)+Number(b.dataset.d));pinta()});
+const h=new Date();$('rf').min=new Date(h-h.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$('fp').addEventListener('submit',e=>{e.preventDefault();$('mp').textContent=sub()<20?'El pedido mínimo es de 20 €.':'Demostración: pedido simulado. No se ha enviado nada.';$('mp').hidden=false});
+$('fr').addEventListener('submit',e=>{e.preventDefault();const d=new Date($('rf').value+'T12:00').getDay();$('mr').textContent=d===1||d===2?'Lunes y martes cerramos. Elige otro día.':'Demostración: reserva simulada. No se ha enviado nada.';$('mr').hidden=false});
+pinta();
+</script>
+</body>
+</html>
